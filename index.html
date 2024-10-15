@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link href="/index.css?" rel="stylesheet">
+        <script type="module" defer="defer" src="/index.js?"></script>
+        <title>Hunggerberg - Today</title>
+        <meta name="description" content="For when you're at hunggerberg 😮🍲">
+        <link rel="icon" href="/favicon.png">
+        <script data-goatcounter="https://hunggerberg.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+    </head>
+<body>
+    <div class="cp-wrapper cp-heading">
+        <h1>
+            Hunggerberg
+            <a href="https://zentr-yum.netlify.app/">
+                <span class="button__badge">
+                    Zentr-yum
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 1rem; height: 1rem; margin-left: 4px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15M12 9l3 3m0 0-3 3m3-3H2.25" />
+                    </svg>                      
+                </span>
+            </a>
+        </h1>
+        <h2><a>Today</a></h2>
+        <h3><a href="./tomorrow/">Tomorrow</a></h3>
+    </div>
+    
+    <script>
+        function toISOLocal(d) {
+            var z  = n =>  ('0' + n).slice(-2);
+            var zz = n => ('00' + n).slice(-3);
+            var off = d.getTimezoneOffset();
+            var sign = off > 0? '-' : '+';
+            off = Math.abs(off);
+
+            return d.getFullYear() + '-'
+                    + z(d.getMonth()+1) + '-' +
+                    z(d.getDate()) + 'T' +
+                    z(d.getHours()) + ':'  + 
+                    z(d.getMinutes()) + ':' +
+                    z(d.getSeconds()) + '.' +
+                    zz(d.getMilliseconds()) +
+                    sign + z(off/60|0) + ':' + z(off%60); 
+        }
+
+        const facilitiesAndNames = {
+            "14": "Alumni quattro Lounge",
+            "16": "Mendokoro",
+            "17": "food market | green day",
+            "18": "food market | grill bbQ",
+            "19": "food market | pizza pasta",
+            "20": "FUSION meal",
+            "21": "FUSION coffee",
+            "22": "Rice Up!",
+        };
+
+        const facilitiesAndURLs = {
+            "14": "https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/hoenggerberg/alumni-quattro-lounge.html",
+            "16": "https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/hoenggerberg/mendokoro.html",
+            "17": "https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/hoenggerberg/food-market-green-day.html",
+            "18": "https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/hoenggerberg/food-market-grill-bbq.html",
+            "19": "https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/hoenggerberg/food-market-pizza-pasta.html",
+            "20": "https://ethz.ch/de/campus/erleben/gastronomie-und-einkaufen/gastronomie/restaurants-und-cafeterias/hoenggerberg/fusion-meal.html",
+            "21": "https://ethz.ch/de/campus/erleben/gastronomie-und-einkaufen/gastronomie/restaurants-und-cafeterias/hoenggerberg/fusion-coffee.html",
+            "22": "https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/hoenggerberg/rice-up.html",
+        };
+        
+        const desiredOrder = ["17", "18", "19", "16", "20", "21", "14", "22"];
+
+        const currentDate = toISOLocal(new Date()).split('T')[0];
+        console.log(currentDate);
+
+        count = 1;
+
+        desiredOrder.forEach(facility => {
+            const div = document.createElement('div');
+            div.innerHTML = `
+            <div class="basecomponent">
+                <h2 class="cp-wrapper"><a href="${facilitiesAndURLs[facility]}" style="color: #666; font-size:2rem;">${facilitiesAndNames[facility]}</a></h2>
+                <div class="image-component--full"  style="margin: 30px 0;"
+                    id="gastro-app_${count}"
+                    data-baseurl="https://idapps.ethz.ch/cookpit-pub-services/v1/"
+                    data-facility="${facility}"
+                    data-locale="en"
+                    data-date="${currentDate}"
+                    data-type="day">
+                </div>
+            </div>`;
+            document.body.appendChild(div);
+            count++;
+        });
+    </script>
+</div>
+</body>
+</html>
