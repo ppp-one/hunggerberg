@@ -2,19 +2,19 @@
 
 @font-face {
     font-family:cp-DIN-regular;
-    src:url(/content/dam/ethz/common/fonts/DINNextLTW05-Regular.woff2) format("woff2");
+    src:url(./fonts/DINNextLTW05-Regular.woff2) format("woff2");
     font-weight:400;
     font-style:normal
   }
   @font-face {
     font-family:cp-DIN-medium;
-    src:url(/content/dam/ethz/common/fonts/DINNextLTW05-Medium.woff2) format("woff2");
+    src:url(./fonts/DINNextLTW05-Medium.woff2) format("woff2");
     font-weight:400;
     font-style:normal
   }
   @font-face {
     font-family:cp-DIN-bold;
-    src:url(/content/dam/ethz/common/fonts/DINNextLTW05-Bold.woff2) format("woff2");
+    src:url(./fonts/DINNextLTW05-Bold.woff2) format("woff2");
     font-weight:400;
     font-style:normal
   }
@@ -24,7 +24,7 @@
     padding:0 6rem
   }
   .cp-heading {
-    position:sticky;
+    /* position:sticky; */
     top:0;
     display:flex;
     justify-content:space-between;
@@ -33,7 +33,7 @@
     border-bottom:2px solid black;
     box-sizing:border-box;
     width:100%;
-    z-index:1
+    /* z-index:1 */
   }
   .cp-heading__title {
     font-family:cp-DIN-regular;
@@ -104,14 +104,14 @@
   }
   .cp-week__header {
     display:flex;
-    position:sticky;
+    /* position:sticky; */
     top:4.8125rem;
     padding-top:1rem;
     padding:0;
     background:white;
     border-bottom:1px solid #ccc;
     margin-bottom:-1px;
-    z-index:1
+    /* z-index:1 */
   }
   .cp-week__menuline {
     font-size:1.25rem;
@@ -426,25 +426,80 @@
     border-bottom: #000 solid 1px;
 }
 
+@media screen and (max-width: 1024px) {
+  .basecomponent {
+      margin: 50px 0px;
+      padding: 25px 0px;
+  }
+}
+
+.place {
+  color: #001370; 
+  font-size:3rem;
+}
+
 html, body {
     font-family: cp-DIN-regular;
 }
 
+.main_title {
+  /* position:sticky; */
+  top:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:white;
+  border-bottom:2px solid black;
+  box-sizing:border-box;
+  width:100%;
+  /* z-index:1 */
+  margin:0 auto;
+  max-width:96.25rem;
+  padding:0 6rem
+}
+
+@media screen and (max-width: 1280px) {
+  .main_title {
+    padding:0 2.5rem
+  }
+}
+@media screen and (max-width: 1024px) {
+  .main_title {
+    padding:0 1.5rem
+  }
+}
+@media screen and (max-width: 920px) {
+  .main_title {
+    flex-direction:column;
+    height:auto
+  }
+}
+
 h2 {
-    font-size: 1.5rem;
-    text-decoration: underline;
+    font-size: 2.5rem;
+    /* text-decoration: underline; */
     /* italics */
-    /* font-family:cp-DIN-bold; */
+    /* font-family:cp-DIN-medium; */
+}
+
+.otherday {
+  font-size: 1.5rem;
+  /* italics */
+  font-style: italic;
+  opacity: 0.8;
+  /* text-transform: lowercase; */
+  /* font-family:cp-DIN-bold; */
 }
 
 a {
     color: #000;
-    text-decoration: none;
+    /* text-decoration: none; */
 }
 
 /* Define what each icon button should look like */
 h1 {
   /* color: white; */
+  font-size: 3rem;
   display: inline-block; /* Inline elements with width and height. TL;DR they make the icon buttons stack from left-to-right instead of top-to-bottom */
   position: relative; /* All 'absolute'ly positioned elements are relative to this one */
   /* padding: 2px 5px; Add some padding so it looks nice */
@@ -452,7 +507,7 @@ h1 {
 
 /* Make the badge float in the top right corner of the button */
 .button__badge {
-  background-color: #017994;
+  background-color: #00a305;
   /* border:  #ffffff solid 2px; */
   border-radius: 4px;
   color: rgb(255, 255, 255);
@@ -463,7 +518,7 @@ h1 {
   transform: rotate(15deg);
   
   position: absolute; /* Position the badge within the relatively positioned button */
-  top: -5px;
+  top: 0px;
   right: -60px;
   display: flex;
 }

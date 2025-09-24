@@ -2,6 +2,7 @@
 <html>
     <head>
         <link href="/index.css?" rel="stylesheet">
+        <!-- <meta name="viewport" content="width=device-width, initial-scale=1"> -->
         <script type="module" defer="defer" src="/index.js?"></script>
         <title>Hunggerberg - Today</title>
         <meta name="description" content="For when you're at hunggerberg 😮🍲">
@@ -10,7 +11,7 @@
         async src="//gc.zgo.at/count.js"></script>
     </head>
 <body>
-    <div class="cp-wrapper cp-heading">
+    <div class="main_title">
         <h1>
             Hunggerberg
             <a href="https://zentr-yum.netlify.app/">
@@ -22,8 +23,15 @@
                 </span>
             </a>
         </h1>
-        <h2><a>Today</a></h2>
-        <h3><a href="./tomorrow/">Tomorrow</a></h3>
+        <h2 class=""><a>Today</a></h2>
+        <h3 class="otherday">
+            <a href="./tomorrow/">
+                Tomorrow 
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 0.9rem; height: 0.9rem; margin-left: 2px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                </svg>
+            </a>
+        </h3>
     </div>
     
     <script>
@@ -47,9 +55,9 @@
         const facilitiesAndNames = {
             "14": "Alumni quattro Lounge",
             "16": "Mendokoro",
-            "17": "food market | green day",
-            "18": "food market | grill bbQ",
-            "19": "food market | pizza pasta",
+            // "17": "food market | green day",
+            // "18": "food market | grill bbQ",
+            "19": "food market",
             "20": "FUSION meal",
             "21": "FUSION coffee",
             "22": "Rice Up!",
@@ -58,15 +66,15 @@
         const facilitiesAndURLs = {
             "14": "https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/hoenggerberg/alumni-quattro-lounge.html",
             "16": "https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/hoenggerberg/mendokoro.html",
-            "17": "https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/hoenggerberg/food-market-green-day.html",
-            "18": "https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/hoenggerberg/food-market-grill-bbq.html",
+            // "17": "https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/hoenggerberg/food-market-green-day.html",
+            // "18": "https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/hoenggerberg/food-market-grill-bbq.html",
             "19": "https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/hoenggerberg/food-market-pizza-pasta.html",
             "20": "https://ethz.ch/de/campus/erleben/gastronomie-und-einkaufen/gastronomie/restaurants-und-cafeterias/hoenggerberg/fusion-meal.html",
             "21": "https://ethz.ch/de/campus/erleben/gastronomie-und-einkaufen/gastronomie/restaurants-und-cafeterias/hoenggerberg/fusion-coffee.html",
             "22": "https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/hoenggerberg/rice-up.html",
         };
         
-        const desiredOrder = ["17", "18", "19", "16", "20", "21", "14", "22"];
+        const desiredOrder = ["19", "16", "20", "21", "14", "22"];
 
         const currentDate = toISOLocal(new Date()).split('T')[0];
         console.log(currentDate);
@@ -77,7 +85,7 @@
             const div = document.createElement('div');
             div.innerHTML = `
             <div class="basecomponent">
-                <h2 class="cp-wrapper"><a href="${facilitiesAndURLs[facility]}" style="color: #666; font-size:2rem;">${facilitiesAndNames[facility]}</a></h2>
+                <h2 class="cp-wrapper place"><a href="${facilitiesAndURLs[facility]}">${facilitiesAndNames[facility]}</a></h2>
                 <div class="image-component--full"  style="margin: 30px 0;"
                     id="gastro-app_${count}"
                     data-baseurl="https://idapps.ethz.ch/cookpit-pub-services/v1/"
