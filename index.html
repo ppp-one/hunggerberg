@@ -35,21 +35,9 @@
     </div>
     
     <script>
-        function toISOLocal(d) {
-            var z  = n =>  ('0' + n).slice(-2);
-            var zz = n => ('00' + n).slice(-3);
-            var off = d.getTimezoneOffset();
-            var sign = off > 0? '-' : '+';
-            off = Math.abs(off);
-
-            return d.getFullYear() + '-'
-                    + z(d.getMonth()+1) + '-' +
-                    z(d.getDate()) + 'T' +
-                    z(d.getHours()) + ':'  + 
-                    z(d.getMinutes()) + ':' +
-                    z(d.getSeconds()) + '.' +
-                    zz(d.getMilliseconds()) +
-                    sign + z(off/60|0) + ':' + z(off%60); 
+        // Zurich date (not the visitor's local clock), since the menu data is tied to the Hönggerberg campus
+        function zurichDateString(d) {
+            return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich' }).format(d);
         }
 
         const facilitiesAndNames = {
@@ -76,7 +64,7 @@
         
         const desiredOrder = ["19", "16", "20", "21", "14", "22"];
 
-        const currentDate = toISOLocal(new Date()).split('T')[0];
+        const currentDate = zurichDateString(new Date());
         console.log(currentDate);
 
         count = 1;
@@ -88,7 +76,7 @@
                 <h2 class="cp-wrapper place"><a href="${facilitiesAndURLs[facility]}">${facilitiesAndNames[facility]}</a></h2>
                 <div class="image-component--full"  style="margin: 30px 0;"
                     id="gastro-app_${count}"
-                    data-baseurl="https://idapps.ethz.ch/cookpit-pub-services/v1/"
+                    data-baseurl="https://idapps.ethz.ch/cookpit-pub-services/v1"
                     data-facility="${facility}"
                     data-locale="en"
                     data-date="${currentDate}"
