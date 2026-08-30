@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <link href="/index.css?" rel="stylesheet">
-        <!-- <meta name="viewport" content="width=device-width, initial-scale=1"> -->
-        <script type="module" defer="defer" src="/index.js?"></script>
-        <title>Hunggerberg - Tomorrow</title>
-        <meta name="description" content="For when you're at hunggerberg 😮🍲">
-        <link rel="icon" href="/favicon.png">
-        <script data-goatcounter="https://hunggerberg.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-    </head>
+
+<head>
+    <link href="/index.css?" rel="stylesheet">
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1"> -->
+    <script type="module" defer="defer" src="/index.js?"></script>
+    <title>Hunggerberg - Tomorrow</title>
+    <meta name="description" content="For when you're at hunggerberg 😮🍲">
+    <link rel="icon" href="/favicon.png">
+    <script data-goatcounter="https://hunggerberg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+
 <body>
     <div class="cp-wrapper cp-heading">
         <h1>
@@ -17,18 +18,22 @@
             <a href="https://zentr-yum.netlify.app/">
                 <span class="button__badge">
                     Zentr-yum
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 1rem; height: 1rem; margin-left: 4px;">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15M12 9l3 3m0 0-3 3m3-3H2.25" />
-                    </svg>                      
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+                        stroke="currentColor" style="width: 1rem; height: 1rem; margin-left: 4px;">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15M12 9l3 3m0 0-3 3m3-3H2.25" />
+                    </svg>
                 </span>
             </a>
         </h1>
         <h2 class=""><a>Tomorrow</a></h2>
         <h3 class="otherday">
             <a href="/">
-                Today 
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 0.9rem; height: 0.9rem; margin-left: 2px;">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                Today
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" style="width: 0.9rem; height: 0.9rem; margin-left: 2px;">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
                 </svg>
             </a>
         </h3>
@@ -61,7 +66,7 @@
             "21": "https://ethz.ch/de/campus/erleben/gastronomie-und-einkaufen/gastronomie/restaurants-und-cafeterias/hoenggerberg/fusion-coffee.html",
             "22": "https://ethz.ch/en/campus/getting-to-know/cafes-restaurants-shops/gastronomy/restaurants-and-cafeterias/hoenggerberg/rice-up.html",
         };
-        
+
         const desiredOrder = ["19", "16", "20", "21", "14", "22"];
 
         // Compute tomorrow relative to Zurich's current date, not the visitor's local date
@@ -69,9 +74,9 @@
         const tomorrow = new Date(Date.UTC(zYear, zMonth - 1, zDay + 1));
         const tomorrowDate = zurichDateString(tomorrow);
         console.log(tomorrowDate);
-        
+
         count = 1;
-        
+
         desiredOrder.forEach(facility => {
             const div = document.createElement('div');
             div.innerHTML = `
@@ -91,6 +96,7 @@
         });
     </script>
     <script src="../allergens.js"></script>
-</div>
+    </div>
 </body>
+
 </html>
